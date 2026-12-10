@@ -61,6 +61,12 @@
     return L.divIcon({ className: '', html: svg, iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -20] });
   }
 
+  function parking() {
+    return L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14],
+      html: '<span style="display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;background:#1D4ED8;' +
+        'border:2px solid #FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.4);color:#FFFFFF;font:800 16px/1 Inter,system-ui,sans-serif">P</span>' });
+  }
+
   function label(text) {
     return L.divIcon({
       className: 'fr-trail-label',
@@ -110,7 +116,7 @@
             icon: label(p.label + (p.km ? ' · ' + p.km + ' km' : '')), interactive: false, keyboard: false
           }).addTo(labels);
         } else if (g.type === 'Point' && p.poi) {
-          L.marker([g.coordinates[1], g.coordinates[0]], { icon: p.icon === 'finish' ? finish() : dot('#FFFFFF', 12), title: p.poi, zIndexOffset: p.icon === 'finish' ? 500 : 0 })
+          L.marker([g.coordinates[1], g.coordinates[0]], { icon: p.icon === 'finish' ? finish() : p.icon === 'parking' ? parking() : dot('#FFFFFF', 12), title: p.poi, zIndexOffset: p.icon === 'finish' ? 500 : 0 })
             .addTo(official).bindPopup('<strong>' + p.poi + '</strong>' + (p.desc ? '<br>' + p.desc : ''));
         }
       });

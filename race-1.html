@@ -16,6 +16,8 @@ body{margin:0;background:#0A1520}
 a{color:#9FD8F5}a:hover{color:#E8F6FD}
 .fr-tread{background-image:repeating-linear-gradient(115deg,rgba(159,216,245,0.07) 0 14px,transparent 14px 46px)}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>.leaflet-container{font-family:Inter,system-ui,sans-serif}.leaflet-popup-content{font-size:14px}</style>
 <style>html{scroll-behavior:smooth}img{max-width:100%}</style>
 </head>
 <body>
@@ -60,11 +62,8 @@ a{color:#9FD8F5}a:hover{color:#E8F6FD}
 <section aria-label="Race #1 details" style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 48px; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; gap: 32px">
 <figure style="flex: 3 1 520px; margin: 0; display: flex; flex-direction: column; gap: 10px">
-<div data-map="1" style="aspect-ratio: 4 / 3; width: 100%; background: #0F1E2B; border: 1px dashed #3A5468; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #9DB3C4">
-<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>
-<span style="font-size: 16px; font-weight: 600">Course map coming soon</span>
-</div>
-<figcaption style="font-size: 14px; color: #9DB3C4">Course map · Race #1</figcaption>
+<div class="fr-map" data-races="1" style="aspect-ratio: 4 / 3; width: 100%; border-radius: 12px; overflow: hidden; background: #0F1E2B; border: 1px solid #1E3142; z-index: 0"></div>
+<figcaption class="fr-map-status" style="font-size: 14px; line-height: 1.5; color: #9DB3C4">Course announced the week of the race. Map shows the Soldier Hollow trail network.</figcaption>
 </figure>
 <div style="flex: 2 1 340px; display: flex; flex-direction: column; gap: 28px">
 <div style="background: #0F1E2B; border: 1px solid #1E3142; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
@@ -126,24 +125,7 @@ a{color:#9FD8F5}a:hover{color:#E8F6FD}
 </footer>
 
 </div>
-<script>
-document.querySelectorAll('[data-map]').forEach(function(box){
-  var n=box.getAttribute('data-map');
-  var exts=['jpg','png'];
-  (function tryNext(i){
-    if(i>=exts.length) return;
-    var src='races/race-'+n+'-map.'+exts[i];
-    var img=new Image();
-    img.onload=function(){
-      img.alt='Course map for Race #'+n;
-      img.style.cssText='width:100%;height:auto;display:block;border-radius:12px;background:#fff';
-      var a=document.createElement('a');a.href=src;a.target='_blank';a.rel='noopener';
-      a.appendChild(img);box.replaceWith(a);
-    };
-    img.onerror=function(){tryNext(i+1);};
-    img.src=src;
-  })(0);
-});
-</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="assets/frozen-map.js"></script>
 </body>
 </html>

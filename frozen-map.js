@@ -49,6 +49,18 @@
     });
   }
 
+  function finish() {
+    // checkered finish-line flag
+    var sq = '', size = 6;
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 5; c++)
+      sq += '<rect x="' + (8 + c * size) + '" y="' + (4 + r * size) + '" width="' + size + '" height="' + size + '" fill="' + ((r + c) % 2 ? '#FFFFFF' : '#0A1520') + '"/>';
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">' +
+      '<circle cx="22" cy="22" r="21" fill="#FF7A33" stroke="#0A1520" stroke-width="2"/>' +
+      '<g transform="translate(4.5,7.5) scale(0.8)"><rect x="6" y="2" width="2.5" height="30" rx="1" fill="#0A1520"/>' +
+      '<rect x="8" y="4" width="30" height="24" fill="#FFFFFF" stroke="#0A1520" stroke-width="1.5"/>' + sq + '</g></svg>';
+    return L.divIcon({ className: '', html: svg, iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -20] });
+  }
+
   function label(text) {
     return L.divIcon({
       className: 'fr-trail-label',
@@ -98,7 +110,7 @@
             icon: label(p.label + (p.km ? ' · ' + p.km + ' km' : '')), interactive: false, keyboard: false
           }).addTo(labels);
         } else if (g.type === 'Point' && p.poi) {
-          L.marker([g.coordinates[1], g.coordinates[0]], { icon: dot('#FFFFFF', 12), title: p.poi })
+          L.marker([g.coordinates[1], g.coordinates[0]], { icon: p.icon === 'finish' ? finish() : dot('#FFFFFF', 12), title: p.poi, zIndexOffset: p.icon === 'finish' ? 500 : 0 })
             .addTo(official).bindPopup('<strong>' + p.poi + '</strong>' + (p.desc ? '<br>' + p.desc : ''));
         }
       });
